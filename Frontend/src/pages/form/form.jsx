@@ -8,7 +8,8 @@ const CandidateForm = () => {
   const { errors, validateRequired, clearErrors } = useValidateUser();
   console.log(errors, errors);
 
-  const [formData, setFormData] = useState({
+
+  const initialFormState = {
     firstName: "",
     lastName: "",
     email: "",
@@ -26,7 +27,11 @@ const CandidateForm = () => {
       { fileName: "", fileType: "", file: null },
       { fileName: "", fileType: "", file: null },
     ],
-  });
+  };
+
+
+  const [formData, setFormData] = useState(initialFormState);
+
 
   const [loading, setLoading] = useState(false);
 
@@ -118,7 +123,7 @@ const CandidateForm = () => {
           toast.error(errorMessage);
 
           setLoading(false);
-          return;   
+          return;
         }
       }
 
@@ -136,6 +141,8 @@ const CandidateForm = () => {
       await register(payload);
 
       toast.success("User registered successfully!");
+      setFormData(initialFormState);
+      clearErrors();
     } catch (err) {
       console.error("Submit failed:", err);
       const errorMessage =
